@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  html[data-text-size='sm'] {
+    font-size: 15px;
+  }
+
+  html[data-text-size='lg'] {
+    font-size: 18px;
+  }
+
+  body {
+    @apply bg-cream text-navy font-sans;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-navy;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9E6E32;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle horizontal groove texture echoing the clinic's cream interior wall */
+.wall-groove-bg {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 23px,
+    rgba(20, 38, 66, 0.032) 23px,
+    rgba(20, 38, 66, 0.032) 24px
+  );
+}
+
+/* Soft editorial hairline grid dividers */
+.hairline-b {
+  border-bottom: 1px solid #DCD5CA;
+}
+
+.hairline-t {
+  border-top: 1px solid #DCD5CA;
+}
+
+.hairline-r {
+  border-right: 1px solid #DCD5CA;
+}
+
+.hairline-all {
+  border: 1px solid #DCD5CA;
+}
+
+@keyframes subtleRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: subtleRise 0.55s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
